@@ -1,20 +1,8 @@
 # Pi subagents
 
-The definitions in [`agents/`](./agents/) use the `pi-subagents` Markdown format: YAML frontmatter followed by the agent prompt. Treat that directory as the current inventory rather than maintaining a duplicate filename list here.
+Pi has two ways to start a subagent:
 
-## Installation
+- **`agent`** (from the pstack package): a hidden `pi --mode rpc` child. pstack skills such as `interrogate`, `how` and `arena` use it. Custom agent types go in `~/.pi/agent/pstack-agents/*.md`.
+- **`delegate_task`** ([`extensions/rex-agent-swarm.ts`](./extensions/rex-agent-swarm.ts)): an interactive pi in its own Rex tab, opened without taking focus. The child calls `finish_task` with its report, which closes the tab and delivers the report to the parent as a new turn. A child asks the parent questions over pi-intercom. Delegates cannot start their own delegates.
 
-The repository [installation script](../../scripts/installation.sh) links the directory at user scope:
-
-```text
-~/.pi/agent/agents -> <dotfiles>/agents/pi/agents
-```
-
-Project-specific definitions may instead live under `.pi/agents/`.
-
-Use installed agents through the `subagent` tool. Inspect the available-agent registry before selecting an agent; choose by capability instead of assuming a particular agent name exists.
-
-Third-party Pi extensions are pinned in [`packages.json`](./packages.json). Add or
-update an entry and rerun `./scripts/installation.sh` from the repository root.
-See the [installation guide](../../scripts/README.md) for preview, backup, dependency,
-and idempotency behavior. Machine-local skills and Omarchy are not imported.
+Pi packages are listed in [`settings.json`](./settings.json) `packages`; `agents sync` installs them.

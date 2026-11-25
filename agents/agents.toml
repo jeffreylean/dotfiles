@@ -35,7 +35,6 @@ instructions = "claude/CLAUDE.md"   # must contain the line @~/.agents/AGENTS.md
 
 [claude.links]
 "commands" = "commands"
-"agents" = "claude/agents"
 "pstack-models.md" = "claude/pstack-models.md"
 
 [claude.plugins]
@@ -59,7 +58,6 @@ instructions = "pi/APPEND_SYSTEM.md"  # Pi's own additions to its system prompt
 "settings.json" = "pi/settings.json"
 "context.md" = "pi/context.md"
 "keybindings.json" = "pi/keybindings.json"
-"agents" = "pi/agents"
 "pstack-models.md" = "pi/pstack-models.md"
 "extensions/*" = "pi/extensions/*"  # one link per child, so local files beside them stay
 

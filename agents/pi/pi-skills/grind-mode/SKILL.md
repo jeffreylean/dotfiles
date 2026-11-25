@@ -20,7 +20,7 @@ The chief is accountable for the whole result. Every line a worker changes ships
 
 When something goes wrong (a bad commit, a missed check, a worker that went off scope), the chief owns it, tells the user, and fixes the process so it does not happen again.
 
-Not for single small edits (just do them), read-only research (use subagents), or sessions outside herdr.
+Not for single small edits (just do them), read-only research (use the `agent` or `delegate_task` tool), or sessions outside herdr.
 
 ## Setup
 
@@ -43,7 +43,7 @@ Wait for the answer. Whatever they change (tasks, model, threshold) holds for th
 
 ## Plan
 
-- Read the goal, and the spec, PRD or tickets the user points to. Delegate broad repo reconnaissance to a scout subagent rather than reading the repo yourself.
+- Read the goal, and the spec, PRD or tickets the user points to. Delegate broad repo reconnaissance to a subagent (`agent`) rather than reading the repo yourself.
 - Split the work into tasks, each independently verifiable and scoped to a clear set of files.
 - `RUN=$TMPDIR/grind/$(date +%Y%m%d-%H%M)-<label>` and `mkdir -p "$RUN/tasks" "$RUN/handoffs"`. Write one brief per task to `$RUN/tasks/<id>.md` from `assets/task-template.md`.
 - Use 3 workers or fewer unless the user asks for more. Allow one writer per checkout; read-only tasks such as audits and reviews can share it. More writers at once need worktrees (see Worktrees).
@@ -116,7 +116,7 @@ The chief owns acceptance; a worker saying it is finished is not proof. Workers 
 
 - Check what the worker says it ran against the brief's acceptance criteria.
 - Re-run the decisive check yourself: the named test, the typecheck, the command in the brief.
-- Review what it changed: read its commits' diffs (`git show <commit>`, or `git diff` for uncommitted work) against the brief and the repo's conventions. Look for changes outside the scope, behaviour the brief did not ask for, weakened or deleted tests, and docs that no longer match the code. Delegate the reading to a review subagent when the diff is too large for your context.
+- Review what it changed: read its commits' diffs (`git show <commit>`, or `git diff` for uncommitted work) against the brief and the repo's conventions. Look for changes outside the scope, behaviour the brief did not ask for, weakened or deleted tests, and docs that no longer match the code. Delegate the reading to a review subagent (`agent`) when the diff is too large for your context.
 - If it fails, send the concrete failure back with `intercom send`. Do not fix it yourself.
 - When it passes, tell the worker to commit with the message you approved, then check `git log -1` shows exactly the staged diff you reviewed.
 
