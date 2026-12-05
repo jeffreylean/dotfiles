@@ -1,8 +1,7 @@
 # Pi subagents
 
-Pi has two ways to start a subagent:
+Pi starts subagents with the **`agent`** tool from the pstack package. pstack skills such as `interrogate`, `how` and `arena` use it. Custom agent types go in `~/.pi/agent/pstack-agents/*.md`.
 
-- **`agent`** (from the pstack package): a hidden `pi --mode rpc` child. pstack skills such as `interrogate`, `how` and `arena` use it. Custom agent types go in `~/.pi/agent/pstack-agents/*.md`.
-- **`delegate_task`** ([`extensions/rex-agent-swarm.ts`](./extensions/rex-agent-swarm.ts)): an interactive pi in its own Rex tab, opened without taking focus. The child calls `finish_task` with its report, which closes the tab and delivers the report to the parent as a new turn. A child asks the parent questions over pi-intercom. Delegates cannot start their own delegates.
+`pi agent host: rex` in [`pstack-models.md`](./pstack-models.md) runs each agent as an interactive pi in its own Rex tab, opened after the parent's tab without taking focus. Outside a Rex terminal, an agent runs as a hidden `pi --mode rpc` child.
 
 Pi packages are listed in [`settings.json`](./settings.json) `packages`; `agents sync` installs them.

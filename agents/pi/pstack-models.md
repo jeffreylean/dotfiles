@@ -24,4 +24,5 @@ no-comments reviewer: inherit-parent
 
 default effort: session
 session hook: on
+pi agent host: rex
 pi models: opus=claude-bridge/claude-opus-5-5, fable=claude-bridge/claude-fable-5-1, sonnet=claude-bridge/claude-sonnet-5-5, haiku=claude-bridge/claude-haiku-5-5
