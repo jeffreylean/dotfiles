@@ -140,6 +140,20 @@ rex.bind("ctrl+space>ctrl+space", "pane.send_key", { key = "ctrl+space" })
 rex.bind("ctrl+space>b", "client.sidebar.toggle")
 rex.bind("ctrl+space>z", "pane.zoom")
 
+-- `leaf rex install` writes the block below with this Mac's paths. On another
+-- machine leaf's plugin isn't there, and a failed dofile would stop the file,
+-- dropping every action and resume rule. Load nothing for it instead.
+local run_file = dofile
+function dofile(path)
+  local file = io.open(path)
+  if file then
+    file:close()
+  elseif path:match("/plugins/leaf/init%.lua$") then
+    return { setup = function() end }
+  end
+  return run_file(path)
+end
+
 -- >>> leaf >>>
 -- Managed by `leaf rex install`; `leaf rex uninstall` removes it.
 -- plugin: a55ea9689b312a41
