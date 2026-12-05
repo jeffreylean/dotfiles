@@ -64,19 +64,10 @@ rex.bind("ctrl+space>s", "split_down")
 rex.bind("cmd+d", "split_right")
 rex.bind("shift+cmd+d", "split_down")
 
--- bind t (c in tmux): new-window -c "#{pane_current_path}"
-rex.action{
-  name = "tab_here",
-  title = "New Tab in This Directory",
-  category = "Tab",
-  run = function()
-    return rex.session.new_window{
-      layout = rex.layout.block{ flavor = shell, options = { cwd = current_dir() } },
-    }
-  end,
-}
-rex.bind("ctrl+space>t", "tab_here")
-rex.bind("cmd+t", "tab_here")
+-- bind t (c in tmux): new-window -c "#{pane_current_path}". The app's new tab
+-- already starts in the focused pane's directory.
+rex.bind("ctrl+space>t", "client.tab.new")
+rex.bind("cmd+t", "client.tab.new")
 
 -- Claude in a new pane, in a folder picked with zoxide's zi (fzf over your
 -- recent folders). Cancelling the picker leaves a plain shell.
